@@ -180,7 +180,7 @@ const SignatureGenerator = (() => {
     <td style="vertical-align: middle; padding-right: 10px;">
       <img src="${LOGO_URL}" alt="code.store" width="130" height="130" border="0" style="display: block; width: 130px; height: 130px; border: 0;" />
     </td>
-    <td style="vertical-align: middle; border-left: 1px solid #000000; padding-left: 10px;">
+    <td style="vertical-align: top; border-left: 1px solid #000000; padding-left: 10px;">
       <table cellpadding="0" cellspacing="0" border="0" style="${FONT_STYLE} font-size: 14px; color: #000000;">
         <tr>
           <td style="${FONT_STYLE} font-size: 16px; font-weight: bold; color: #000000;">${escapeHtml(name)}</td>
