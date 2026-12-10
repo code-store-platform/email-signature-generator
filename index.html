@@ -2,235 +2,131 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Generate your code.store email signature and copy it into your email client." />
+    <meta name="color-scheme" content="light" />
     <title>Email Signature Generator</title>
-    <style>
-        :root {
-            --accent-color: #FF01B0;
-            --text-color: #000;
-            --font-family: Arial, sans-serif;
-        }
-
-        body {
-            font-family: var(--font-family);
-            margin: 20px;
-            font-size: 14px;
-            background: white;
-        }
-
-        .content {
-            display: flex;
-            gap: 50px;
-            width: 100%;
-        }
-
-        label {
-            display: block;
-            margin-top: 10px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            max-width: 400px;
-            padding: 6px 10px;
-            margin-bottom: 8px;
-            font-size: 14px;
-            border: 1px solid var(--text-color);
-            border-radius: 4px;
-        }
-
-        button {
-            margin-top: 16px;
-            padding: 8px 16px;
-            font-size: 14px;
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        button:hover {
-            opacity: 0.9;
-        }
-
-        .spaced {
-            margin-top: 20px;
-        }
-
-        .preview-block {
-            min-height: 250px;
-        }
-
-        #copyButton {
-            margin-top: 10px;
-            display: none;
-        }
-    </style>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700&family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<h2>Email Signature Generator</h2>
-<div class="content">
-    <div class="form-block">
-        <label for="name">Full Name: *</label>
-        <input id="name" placeholder="Oksana Shmiliak" />
-
-        <label for="position">Position: *</label>
-        <input id="position" placeholder="HR" />
-
-        <label for="phone">Phone:</label>
-        <input id="phone" placeholder="+33 781 040 121" />
-
-        <label for="linkedin">LinkedIn URL:</label>
-        <input id="linkedin" value="https://www.linkedin.com/company/code-store-tech/" />
-
-        <label for="facebook">Facebook URL:</label>
-        <input id="facebook" value="https://www.facebook.com/code.store.techservices" />
-
-        <label for="instagram">Instagram URL:</label>
-        <input id="instagram" value="https://www.instagram.com/code.store_tech/" />
-
-        <label for="youtube">YouTube URL:</label>
-        <input id="youtube" value="https://www.youtube.com/@code.store-tech" />
-
-        <label for="twitter">Twitter URL:</label>
-        <input id="twitter" value="https://x.com/codestore_tech" />
-
-        <label for="bookMeeting">Book a Meeting URL:</label>
-        <input id="bookMeeting" placeholder="https://your-link" />
-
-        <button onclick="generateSignature()">Generate</button>
-    </div>
-
-    <div class="info-block">
-        <div class="preview-block">
-            <div class="preview spaced" id="signaturePreview"></div>
-            <button id="copyButton" onclick="copySignature()">Copy</button>
-        </div>
-        <div>
-            <p>To set up your corporate signature, please follow these steps:</p>
-            <ol>
-                <li>Fill out the form with your <strong>Full Name</strong> and <strong>Position</strong>. Including your phone number is optional.</li>
-                <li>You can replace the social media links with your personal profiles or keep the default corporate ones.</li>
-                <li>Click <strong>“Generate”</strong>.</li>
-                <li>Click <strong>“Copy”</strong> to copy the signature.</li>
-            </ol>
-        </div>
-    </div>
-</div>
-
-<script>
-    const socialIcons = {
-        youtube: 'YBWof31cWNxO',
-        facebook: 'UtuOAMO6cCHq',
-        instagram: 'xmBM0gQ596LO',
-        linkedin: 'Xd9dyghg48d5',
-        twitter: 'L5LOu2UuSZnG',
-    };
-
-    function createIconRow(iconId, link, alt) {
-        return `
-      <td style="padding-right: 5px;">
-        <a href="${link}" target="_blank">
-          <img src="https://img.icons8.com/?size=100&id=${iconId}&format=png&color=000000" alt="${alt}" style="width: 20px; height: 20px;" />
+<main class="page">
+    <header class="page-header">
+        <a href="https://code.store" target="_blank" rel="noopener">
+            <img class="page-logo" src="https://d36urhup7zbd7q.cloudfront.net/6225923908960256/5259067245068288/4aa19989-1c25-4d29-b788-c748f22340f4/logo.gif?ck=1747823660.47" alt="code.store" width="210" height="56" />
         </a>
-      </td>`;
-    }
+        <div>
+            <h1>Email Signature Generator</h1>
+            <p class="lead">Fill in your details — the signature updates as you type.</p>
+        </div>
+    </header>
 
-    function generateSignature() {
-        const name = document.getElementById('name').value.trim();
-        const position = document.getElementById('position').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const bookMeetingUrl = document.getElementById('bookMeeting').value.trim();
-        const links = {
-            linkedin: document.getElementById('linkedin').value.trim(),
-            facebook: document.getElementById('facebook').value.trim(),
-            instagram: document.getElementById('instagram').value.trim(),
-            youtube: document.getElementById('youtube').value.trim(),
-            twitter: document.getElementById('twitter').value.trim(),
-        };
+    <noscript><p class="noscript">This page needs JavaScript to build the signature. Please enable it and reload.</p></noscript>
 
-        if (!name || !position) {
-            alert('Full Name and Position are required.');
-            return;
-        }
+    <div class="layout">
+        <form class="card" id="signatureForm" novalidate>
+            <div class="field-group" role="group" aria-labelledby="detailsTitle">
+                <h2 class="card-title" id="detailsTitle">Your details</h2>
 
-        const socialRow = Object.entries(links)
-            .filter(([_, url]) => url)
-            .map(([key, url]) => createIconRow(socialIcons[key], url, key.charAt(0).toUpperCase() + key.slice(1)))
-            .join('');
+                <div class="field">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input id="name" type="text" placeholder="Oksana Shmiliak" autocomplete="name" required />
+                </div>
 
-        const bookMeetingButton = bookMeetingUrl
-            ? `<tr>
-          <td colspan="5" style="padding-top: 8px;">
-            <a href="${bookMeetingUrl}" target="_blank" style="
-              display: inline-block;
-              padding: 6px 12px;
-              background-color: #FF01B0;
-              color: #fff;
-              text-decoration: none;
-              border-radius: 4px;
-              font-size: 14px;
-            ">Book a Meeting</a>
-          </td>
-        </tr>`
-            : '';
+                <div class="field">
+                    <label for="position">Position <span class="required">*</span></label>
+                    <input id="position" type="text" placeholder="HR" autocomplete="organization-title" required />
+                </div>
 
-        const signatureHTML = `
-<table cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #000;">
-  <tr>
-    <td style="vertical-align: middle; padding-right: 10px;">
-      <img src="https://d36urhup7zbd7q.cloudfront.net/6225923908960256/5259067245068288/4aa19989-1c25-4d29-b788-c748f22340f4/logo.gif?ck=1747823660.47#logo" alt="Logo" style="height: 130px;" />
-    </td>
-    <td style="vertical-align: middle; border-left: 1px solid; padding-left: 10px;">
-      <p style="margin: 0; font-weight: bold; font-size: 16px;">${name}</p>
-      <p style="margin: 0; font-weight: bold;">${position}</p>
+                <div class="field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="tel" inputmode="tel" placeholder="+33 781 040 121" autocomplete="tel" />
+                </div>
+            </div>
 
-      <table cellpadding="0" cellspacing="0" style="margin-top: 8px;">
-        ${phone ? `
-        <tr>
-          <td style="padding: 2px 6px 2px 0;">
-            <img src="https://img.icons8.com/?size=100&id=9659&format=png&color=FF01B0" alt="Phone" style="width: 14px; height: 14px;" />
-          </td>
-          <td><a href="tel:${phone.replace(/\s+/g, '')}" style="text-decoration:none;color:#000;">${phone}</a></td>
-        </tr>` : ''}
-        <tr>
-          <td style="padding: 2px 6px 2px 0;">
-            <img src="https://img.icons8.com/?size=100&id=53372&format=png&color=FF01B0" alt="Website" style="width: 14px; height: 14px;" />
-          </td>
-          <td><a href="https://code.store" style="text-decoration: none; color: #000;">code.store</a></td>
-        </tr>
-      </table>
+            <div class="field-group" role="group" aria-labelledby="socialTitle">
+                <h2 class="card-title" id="socialTitle">Links</h2>
 
-      <table cellpadding="0" cellspacing="0" style="margin-top: 8px;">
-        <tr>${socialRow}</tr>
-        ${bookMeetingButton}
-      </table>
-    </td>
-  </tr>
-</table>
-<p style="margin-top: 10px; font-style: italic; font-size: 12px; color: #333;">
-  "We get <b style='color:#FF01B0;'>it done</b>." - code.store
-</p>`;
+                <div class="field">
+                    <label for="linkedin">LinkedIn URL</label>
+                    <input id="linkedin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://www.linkedin.com/company/code-store-tech/" />
+                </div>
 
-        document.getElementById('signaturePreview').innerHTML = signatureHTML;
-        document.getElementById('copyButton').style.display = 'inline-block';
-    }
+                <div class="field">
+                    <label for="facebook">Facebook URL</label>
+                    <input id="facebook" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://www.facebook.com/code.store.techservices" />
+                </div>
 
-    async function copySignature() {
-        const signature = document.getElementById('signaturePreview');
-        try {
-            await navigator.clipboard.write([
-                new ClipboardItem({
-                    'text/html': new Blob([signature.innerHTML], { type: 'text/html' }),
-                    'text/plain': new Blob([signature.textContent], { type: 'text/plain' })
-                })
-            ]);
-            alert('Signature copied to clipboard!');
-        } catch (err) {
-            alert('Copy failed: ' + err.message);
-        }
-    }
-</script>
+                <div class="field">
+                    <label for="instagram">Instagram URL</label>
+                    <input id="instagram" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://www.instagram.com/code.store_tech/" />
+                </div>
+
+                <div class="field">
+                    <label for="youtube">YouTube URL</label>
+                    <input id="youtube" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://www.youtube.com/@code.store-tech" />
+                </div>
+
+                <div class="field">
+                    <label for="twitter">X URL</label>
+                    <input id="twitter" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" value="https://x.com/codestore_tech" />
+                </div>
+
+                <div class="field">
+                    <label for="bookMeeting">Book a Meeting URL</label>
+                    <input id="bookMeeting" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://calendar.app.google/…" />
+                </div>
+            </div>
+
+            <div class="form-footer">
+                <button type="button" class="link-button" id="resetButton">Reset form</button>
+            </div>
+        </form>
+
+        <div class="side">
+            <section class="card">
+                <div class="card-head">
+                    <h2 class="card-title">Preview</h2>
+                    <button type="button" class="copy-button" id="copyButton" disabled>Copy signature</button>
+                </div>
+                <div class="mail">
+                    <div class="mail-bar" aria-hidden="true">
+                        <span class="mail-dot"></span>
+                        <span class="mail-dot"></span>
+                        <span class="mail-dot"></span>
+                        <span class="mail-title">New message</span>
+                    </div>
+                    <div class="mail-body">
+                        <div class="mail-lines" aria-hidden="true">
+                            <span style="width: 22%;"></span>
+                            <span style="width: 92%;"></span>
+                            <span style="width: 78%;"></span>
+                            <span style="width: 36%;"></span>
+                        </div>
+                        <div class="preview" id="signaturePreview" aria-label="Signature preview"></div>
+                        <p class="preview-empty" id="previewEmpty">Enter your <strong>Full Name</strong> and <strong>Position</strong> to see your signature.</p>
+                    </div>
+                </div>
+                <p class="status" id="status" role="status"></p>
+            </section>
+
+            <section class="card">
+                <h2 class="card-title">How to set it up</h2>
+                <ol class="steps" role="list">
+                    <li>Fill out the form with your <strong>Full Name</strong> and <strong>Position</strong>. Your phone number and a meeting link are optional.</li>
+                    <li>You can replace the social media links with your personal profiles, keep the default corporate ones, or clear a field to hide that icon.</li>
+                    <li>Click <strong>“Copy signature”</strong>.</li>
+                    <li>Paste it into the signature settings of your email client.</li>
+                </ol>
+            </section>
+        </div>
+    </div>
+</main>
+
+<script src="signature.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
